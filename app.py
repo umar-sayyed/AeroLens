@@ -1,9 +1,6 @@
 import streamlit as st
 from database import DB
 
-
-
-
 st.set_page_config(page_title="Flight Analytics",page_icon=":bar_chart:",layout='wide')
 
 
@@ -16,20 +13,21 @@ if user_input =='Check Flights':
     try:
         db = DB()
 
-        data=db.fetch_city()
-
         st.title("Check Flights")
-
         col1,col2=st.columns(2)
     
         
         with col1:
-            st.selectbox('Source',data)
+            source=st.selectbox('Source',db.fetch_source())
         with col2:
-            st.selectbox('Destination',data)
+            destination=st.selectbox('Destination',db.fetch_destination(source))
 
-        if st.button('Search Flights'):
-            pass
+        if st.button('Search Flights',disabled=(source == 'Select One' or destination == 'Select One')):
+            flights=db.fetch_flights(source,destination)
+            if len(flights)==0:
+                st.warning("No flights available on the selected route.")
+            else:
+                st.dataframe(flights)
 
     finally:
         db.close()
@@ -61,14 +59,83 @@ else:
     data analysis and interactive dashboard development.
     
 
-     #### 👨‍💻 Developed by UMAR SAYYED
+     """)
 
-    [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/umar-sayyed)
-    [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/umar-sayyed-445b95394)
-    [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/sayyed__umar__)          
-    """)
+    st.html("""
+<style>
+    .developer-section {
+        border-top: 1px solid #363636;
+        padding-top: 20px;
+        margin-top: 25px;
+    }
 
+    .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 15px;
+    }
 
+    .social-links a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        background: #242424;
+        border: 1px solid #404040;
+        border-radius: 10px;
+        text-decoration: none;
+        color: white !important;
+        font-weight: 500;
+        transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+        background: #353535;
+        transform: translateY(-4px);
+        border-color: #888888;
+    }
+
+    .social-links img {
+        width: 23px;
+        height: 23px;
+    }
+    .linkedin-icon {
+    background-color: #0A66C2;
+    color: white;
+    width: 23px;
+    height: 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+</style>
+
+<div class="developer-section">
+    <small style="color: #999999;">DEVELOPED BY</small>
+    <h3>Umar Sayyed</h3>
+    <p style="color: #aaaaaa;">Connect with me</p>
+
+    <div class="social-links">
+        <a href="https://github.com/umar-sayyed" target="_blank">
+            <img src="https://cdn.simpleicons.org/github/white">
+            GitHub
+        </a>
+        <a href="https://linkedin.com/in/umar-sayyed-445b95394" target="_blank">
+           <span class="linkedin-icon">in</span>
+            LinkedIn
+        </a>
+        <a href="YOUR_INSTAGRAM_URL" target="_blank">
+            <img src="https://cdn.simpleicons.org/instagram/E4405F">
+            Instagram
+        </a>
+    </div>
+</div>
+""")
 
 
 

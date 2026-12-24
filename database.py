@@ -33,13 +33,31 @@ class DB:
 
         print("Database connection closed successfully")
 
-    def fetch_city(self):
+    def fetch_source(self):
 
         city=['Select One']
-        self.curr.execute("select distinct(source)  from flights union select distinct(destination)  from flights ")
+        self.curr.execute("SELECT DISTINCT source FROM flights ORDER BY source")
         cities=self.curr.fetchall()
 
         for i in cities:
             city.append(i[0])
 
         return(city)
+    
+    def fetch_destination(self,source):
+
+        city=['Select One']
+        self.curr.execute("SELECT DISTINCT destination FROM flights where source=%s ORDER BY destination",(source,))
+        cities=self.curr.fetchall()
+
+        for i in cities:
+            city.append(i[0])
+
+        return(city)
+
+
+    def fetch_flights(self,source,destination):
+        self.curr.execute("select airline,route,dep_time,duration,price from flights where source =%s and destination =%s",(source,destination,))
+
+        flights=self.curr.fetchall()
+        return flights
