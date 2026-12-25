@@ -61,3 +61,36 @@ class DB:
 
         flights=self.curr.fetchall()
         return flights
+    
+
+
+    def busy_airport(self):
+        self.curr.execute("select source ,count(*) from(select source from flights union all select destination from flights) t  group by t.source order by count(*) desc")
+
+        busy=self.curr.fetchall()
+
+        airport=[]
+        frequency=[]
+
+
+        for i in busy:
+            airport.append(i[0])
+            frequency.append(i[1])
+
+        return airport,frequency
+
+
+    def airline_frequency(self):
+        self.curr.execute("select airline,count(*) from flights group by airline order by count(*) desc")
+
+        t=self.curr.fetchall()
+
+        airline=[]
+        frequency=[]
+
+        for i in t:
+            airline.append(i[0])
+            frequency.append(i[1])
+
+
+        return airline,frequency

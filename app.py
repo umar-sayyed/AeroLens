@@ -1,6 +1,6 @@
 import streamlit as st
 from database import DB
-
+import plotly.express as px
 st.set_page_config(page_title="Flight Analytics",page_icon=":bar_chart:",layout='wide')
 
 
@@ -33,7 +33,29 @@ if user_input =='Check Flights':
         db.close()
 
 elif user_input =='Analytics':
-    st.title("Analytics")
+    try:
+        db = DB()
+        st.title("Analytics")
+
+
+    # ---------- Airline Distribution ----------
+
+        airline,frequency=db.airline_frequency()
+        fig_pie=px.pie(names=airline,values=frequency)
+        with st.container(border=True):
+            st.subheader("Flight Distribution by Airline")
+            st.plotly_chart(fig_pie)
+
+    # ---------- Airport Traffic ----------
+
+        airport,freq=db.busy_airport()
+        fig_bar=px.bar(x=airport,y=freq,labels={"x": "Airport","y": "Number of Flights"})
+        with st.container(border=True):
+            st.subheader("Busiest Airports by Flight Volume")
+            st.plotly_chart(fig_bar)
+        
+    finally:
+        db.close()
 
 else:
     st.title("About")
