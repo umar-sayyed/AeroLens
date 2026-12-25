@@ -37,8 +37,9 @@ elif user_input =='Analytics':
         db = DB()
         st.title("Analytics")
 
+    # Graphical Visualisations
 
-    # ---------- Airline Distribution ----------
+    # 1) ---------- Airline Distribution ----------
 
         airline,frequency=db.airline_frequency()
         fig_pie=px.pie(names=airline,values=frequency)
@@ -46,14 +47,26 @@ elif user_input =='Analytics':
             st.subheader("Flight Distribution by Airline")
             st.plotly_chart(fig_pie)
 
-    # ---------- Airport Traffic ----------
+    # 2) ---------- Airport Traffic ----------
 
         airport,freq=db.busy_airport()
         fig_bar=px.bar(x=airport,y=freq,labels={"x": "Airport","y": "Number of Flights"})
         with st.container(border=True):
             st.subheader("Busiest Airports by Flight Volume")
             st.plotly_chart(fig_bar)
-        
+
+    # 3) ---------- Daily Flight Trends ----------
+
+        date,f=db.daily_flights()
+        fig_line=px.line(x=date,y=f,labels={"x":"Date","y":"Number of Flights"},color_discrete_sequence=["#F59E0B"],markers=True)
+        with st.container(border=True):
+            st.subheader("Daily Flight Volume Trends")
+            fig_line.update_traces(marker=dict(color="#38BDF8", size=7))
+            st.plotly_chart(fig_line)
+
+
+
+
     finally:
         db.close()
 

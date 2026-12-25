@@ -94,3 +94,21 @@ class DB:
 
 
         return airline,frequency
+
+
+    def daily_flights(self):
+
+        self.curr.execute("select doj,count(*) from flights group by doj order by doj")
+        daily=self.curr.fetchall()
+
+        date=[]
+        frequency=[]
+
+        for i in daily:
+            date.append(i[0])
+            frequency.append(i[1])
+
+        return date,frequency
+
+        
+
