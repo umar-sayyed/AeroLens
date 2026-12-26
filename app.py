@@ -1,10 +1,15 @@
 import streamlit as st
 from database import DB
 import plotly.express as px
-st.set_page_config(page_title="Flight Analytics",page_icon=":bar_chart:",layout='wide')
+
+st.set_page_config(
+    page_title="AeroLens | Aviation Analytics",
+    page_icon="✈️",
+    layout="wide"
+)
 
 
-st.sidebar.title("Flight Dashboard")
+st.sidebar.title("✈️ AeroLens")
 
 user_input=st.sidebar.selectbox('Menu',['Select One','Check Flights','Analytics'])
 
@@ -73,9 +78,9 @@ elif user_input =='Analytics':
 else:
     st.title("About")
     st.markdown("""
-    ### ✈️ Flight Dashboard
+    ### ✈️ AeroLens
 
-    Flight Dashboard is an interactive data analytics
+    AeroLens is an interactive data analytics
     application built using Python, Streamlit and PostgreSQL.
 
     It provides a user-friendly interface for exploring,
