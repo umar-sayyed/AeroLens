@@ -9,6 +9,8 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Neon](https://img.shields.io/badge/Neon-00875A?style=for-the-badge&logo=neon&logoColor=white)
+![MIT License](https://img.shields.io/badge/MIT_License-EAB308?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
 
 </div>
 
